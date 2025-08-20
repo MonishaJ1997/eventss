@@ -79,6 +79,16 @@ class Event(Resource):
 
         events = [e for e in events if e["id"] != event_id]
         return {"message": "Event deleted successfully"}, 200
+@app.route("/")
+def index():
+    return {
+        "message": "Welcome to the Event API",
+        "info": "Use /events to GET all events or POST a new event",
+        "example_endpoints": {
+            "list_events": "/events",
+            "get_event_by_id": "/events/1"
+        }
+    }
 
 
 # Register routes
@@ -87,3 +97,4 @@ api.add_resource(Event, "/events/<int:event_id>")  # GET, PUT, DELETE by id
 
 if __name__ == "__main__":
     app.run(debug=True)
+
